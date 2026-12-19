@@ -1482,3 +1482,47 @@ WHERE salary = (
 );
 ```
 
+Yes! You can extract the **year** in exactly the same way as the month.
+
+### **1. Using&#x20;**`YEAR()`**&#x20;– MySQL**
+
+```
+SELECT YEAR(date_of_birth)
+FROM Students;
+```
+
+To retrieve students born in 1995:
+
+```
+SELECT student_name
+FROM Students
+WHERE YEAR(date_of_birth) = 1995;
+```
+
+### **2. Using&#x20;**`EXTRACT()`**&#x20;– Standard SQL**
+
+```
+SELECT EXTRACT(YEAR FROM date_of_birth)
+FROM Students;
+```
+
+To filter by year:
+
+```
+SELECT student_name
+FROM Students
+WHERE EXTRACT(YEAR FROM date_of_birth) = 1995;
+```
+
+### **Quick SQL Date Functions Cheat Sheet**
+
+| Requirement    | MySQL              | Standard SQL                    |
+| -------------- | ------------------ | ------------------------------- |
+| Extract year   | `YEAR(date_col)`   | `EXTRACT(YEAR FROM date_col)`   |
+| Extract month  | `MONTH(date_col)`  | `EXTRACT(MONTH FROM date_col)`  |
+| Extract day    | `DAY(date_col)`    | `EXTRACT(DAY FROM date_col)`    |
+| Extract hour   | `HOUR(date_col)`   | `EXTRACT(HOUR FROM date_col)`   |
+| Extract minute | `MINUTE(date_col)` | `EXTRACT(MINUTE FROM date_col)` |
+
+
+
