@@ -1470,5 +1470,15 @@ ID   TransactionDate
 
 ```
 
+**Query to find employee having maximum salary in each department**
 
+```
+SELECT emp_id, emp_name, department, salary
+FROM employee e1
+WHERE salary = (
+    SELECT MAX(e2.salary)
+    FROM employee e2
+    WHERE e2.department = e1.department
+);
+```
 
